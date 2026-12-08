@@ -1,0 +1,92 @@
+[
+  {
+    "name": "مسلسل شامي 1",
+    "category": "مسلسلات شامية",
+    "image": "https://via.placeholder.com/300x450",
+    "url": "PUT_YOUR_SERIES_LINK_HERE"
+  },
+  {
+    "name": "مسلسل شامي 2",
+    "category": "مسلسلات شامية",
+    "image": "https://via.placeholder.com/300x450",
+    "url": "PUT_YOUR_SERIES_LINK_HERE"
+  },
+  {
+    "name": "مسلسل شامي 3",
+    "category": "مسلسلات شامية",
+    "image": "https://via.placeholder.com/300x450",
+    "url": "PUT_YOUR_SERIES_LINK_HERE"
+  },
+  {
+    "name": "مسلسل خليجي 1",
+    "category": "مسلسلات خليجية",
+    "image": "https://via.placeholder.com/300x450",
+    "url": "PUT_YOUR_SERIES_LINK_HERE"
+  },
+  {
+    "name": "مسلسل خليجي 2",
+    "category": "مسلسلات خليجية",
+    "image": "https://via.placeholder.com/300x450",
+    "url": "PUT_YOUR_SERIES_LINK_HERE"
+  },
+  {
+    "name": "مسلسل خليجي 3",
+    "category": "مسلسلات خليجية",
+    "image": "https://via.placeholder.com/300x450",
+    "url": "PUT_YOUR_SERIES_LINK_HERE"
+  },
+  {
+    "name": "مسلسل مصري 1",
+    "category": "مسلسلات مصرية",
+    "image": "https://via.placeholder.com/300x450",
+    "url": "PUT_YOUR_SERIES_LINK_HERE"
+  },
+  {
+    "name": "مسلسل مصري 2",
+    "category": "مسلسلات مصرية",
+    "image": "https://via.placeholder.com/300x450",
+    "url": "PUT_YOUR_SERIES_LINK_HERE"
+  },
+  {
+    "name": "مسلسل عراقي 1",
+    "category": "مسلسلات عراقية",
+    "image": "https://via.placeholder.com/300x450",
+    "url": "PUT_YOUR_SERIES_LINK_HERE"
+  },
+  {
+    "name": "مسلسل مغربي 1",
+    "category": "مسلسلات مغربية",
+    "image": "https://via.placeholder.com/300x450",
+    "url": "PUT_YOUR_SERIES_LINK_HERE"
+  },
+  {
+    "name": "مسلسل تركي 1",
+    "category": "مسلسلات تركية",
+    "image": "https://via.placeholder.com/300x450",
+    "url": "PUT_YOUR_SERIES_LINK_HERE"
+  },
+  {
+    "name": "مسلسل تركي 2",
+    "category": "مسلسلات تركية",
+    "image": "https://via.placeholder.com/300x450",
+    "url": "PUT_YOUR_SERIES_LINK_HERE"
+  },
+  {
+    "name": "مسلسل أجنبي 1",
+    "category": "مسلسلات أجنبية",
+    "image": "https://via.placeholder.com/300x450",
+    "url": "PUT_YOUR_SERIES_LINK_HERE"
+  },
+  {
+    "name": "مسلسل أجنبي 2",
+    "category": "مسلسلات أجنبية",
+    "image": "https://via.placeholder.com/300x450",
+    "url": "PUT_YOUR_SERIES_LINK_HERE"
+  },
+  {
+    "name": "مسلسل هندي 1",
+    "category": "مسلسلات هندية",
+    "image": "https://via.placeholder.com/300x450",
+    "url": "PUT_YOUR_SERIES_LINK_HERE"
+  }
+]
