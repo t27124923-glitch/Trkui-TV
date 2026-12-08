@@ -1,0 +1,20 @@
+[
+  {
+    "name": "فيلم عربي 1",
+    "category": "أفلام عربية",
+    "image": "https://via.placeholder.com/300x450",
+    "url": "PUT_YOUR_MOVIE_LINK_HERE"
+  },
+  {
+    "name": "فيلم أجنبي 1",
+    "category": "أفلام أجنبية",
+    "image": "https://via.placeholder.com/300x450",
+    "url": "PUT_YOUR_MOVIE_LINK_HERE"
+  },
+  {
+    "name": "فيلم أجنبي 2",
+    "category": "أفلام أجنبية",
+    "image": "https://via.placeholder.com/300x450",
+    "url": "PUT_YOUR_MOVIE_LINK_HERE"
+  }
+]
