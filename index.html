@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trkui-TV</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f0f0f;color:#fff;font-family:system-ui}header{padding:14px;text-align:center;background:#000;position:sticky;top:0;z-index:10}header h1{margin:0;color:#e50914;font-size:26px}input{width:92%;max-width:500px;padding:11px;border-radius:20px;border:0;margin-top:10px;text-align:center;font-size:16px}nav{display:flex;gap:8px;justify-content:center;padding:10px;flex-wrap:wrap}nav button{padding:9px 18px;border-radius:20px;border:0;background:#222;color:#fff;font-size:15px}nav button.on{background:#e50914}#cats{display:flex;gap:8px;overflow:auto;padding:8px 12px}#cats button{white-space:nowrap;padding:7px 14px;border-radius:20px;border:1px solid #333;background:#1a1a1a;color:#fff}#cats button.on{background:#fff;color:#000}#player{padding:10px}video{width:100%;max-height:360px;background:#000;border-radius:12px}#now{margin:8px 0;font-weight:700}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px}.card{background:#1c1c1c;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:8px;cursor:pointer}.card img{width:100%;height:110px;object-fit:cover;background:#333}.card b{font-size:13px;display:block;padding:6px 4px}.card span{font-size:11px;color:#aaa}
+</style>
+</head>
+<body>
+<header><h1>🔥 Trkui-TV 🔥</h1><input id="search" placeholder="دور على قناة / فيلم / مسلسل..."></header>
+<nav>
+<button data-type="channels" class="on">📺 قنوات</button>
+<button data-type="movies">🎬 أفلام</button>
+<button data-type="series">🎭 مسلسلات</button>
+</nav>
+<div id="cats"></div>
+<div id="player"><video id="v" controls playsinline></video><div id="now">اختار شي عشان يشتغل</div></div>
+<div id="grid"></div>
+<script>
+let all=[],type='channels',cat='الكل';
+const files={channels:'channels.json',movies:'movies.json',series:'series.json'};
+async function load(){
+  let r=await fetch(files[type]); all=await r.json(); cat='الكل';
+  let cats=['الكل',...new Set(all.map(x=>x.category))];
+  document.getElementById('cats').innerHTML=cats.map(c=>`<button onclick="setCat('${c}')" class="${c==cat?'on':''}">${c}</button>`).join('');
+  show();
+}
+function setCat(c){cat=c;loadCats();show();}
+function loadCats(){
+  let cats=['الكل',...new Set(all.map(x=>x.category))];
+  document.getElementById('cats').innerHTML=cats.map(c=>`<button onclick="setCat('${c}')" class="${c==cat?'on':''}">${c}</button>`).join('');
+}
+function show(){
+  let q=document.getElementById('search').value||'';
+  let list=all.filter(x=>(cat=='الكل'||x.category==cat)&&x.name.includes(q));
+  document.getElementById('grid').innerHTML=list.map((x,i)=>`<div class="card" onclick="play(${all.indexOf(x)})"><img src="${x.logo||x.image||'https://via.placeholder.com/300x200?text=Trkui-TV'}" onerror="this.src='https://via.placeholder.com/300x200'"><b>${x.name}</b><span>${x.category}</span></div>`).join('')||'<p style="text-align:center">ما فيه شي</p>';
+}
+function play(i){
+  let x=all[i]; document.getElementById('now').textContent='▶️ شغال الحين: '+x.name;
+  let v=document.getElementById('v');
+  if(x.url.includes('.m3u8')&&Hls.isSupported()){let h=new Hls();h.loadSource(x.url);h.attachMedia(v);h.on(Hls.Events.MANIFEST_PARSED,()=>v.play());}
+  else{v.src=x.url;v.play();}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(z=>z.classList.remove('on'));b.classList.add('on');type=b.dataset.type;load();});
+document.getElementById('search').oninput=show;
+load();
+</script>
+</body>
+</html>
